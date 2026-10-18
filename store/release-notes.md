@@ -5,6 +5,28 @@ alanlarına kopyalanır. Play Store sınırı dil başına 500 karakterdir.
 
 ---
 
+## 1.2.0
+
+### TR
+
+Yenilikler
+• Premium artık iPhone'da da uygulama içinden satın alınabilir.
+
+İyileştirmeler
+• Gizlilik politikası, kullanım koşulları ve destek bağlantıları yeni adresimize taşındı.
+• Küçük iyileştirmeler ve hata düzeltmeleri.
+
+### EN
+
+What's new
+• Premium can now be purchased in the app on iPhone too.
+
+Improvements
+• Privacy policy, terms of use and support links moved to our new address.
+• Minor improvements and bug fixes.
+
+---
+
 ## 1.1.0
 
 ### TR
