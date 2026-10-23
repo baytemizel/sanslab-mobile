@@ -29,7 +29,6 @@ import {
 import { hasFormula } from "../../src/games/fstats";
 import CouponRow from "../../src/components/CouponRow";
 import { PrimaryButton, Segmented } from "../../src/components/Buttons";
-import AdBanner from "../../src/components/AdBanner";
 import ScreenHeader from "../../src/components/ScreenHeader";
 import { useApp } from "../../src/state/AppContext";
 import { canUseMode, canUseRows, FREE_MAX_ROWS } from "../../src/premium/gates";
@@ -368,7 +367,6 @@ export default function GameScreen() {
           footerH.current = e.nativeEvent.layout.height;
         }}
       >
-        <AdBanner />
         <PrimaryButton
           label={coupons.length ? t("common.regenerate") : t("common.generate")}
           onPress={generate}

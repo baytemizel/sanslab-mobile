@@ -12,25 +12,38 @@ import { useApp } from "../state/AppContext";
 import { showsAds } from "../premium/gates";
 
 /**
- * Premium kullanıcılarda ve UMP rızası alınmadan HİÇBİR ŞEY göstermez.
- * (Rıza olmadan reklam isteği yapmak Google politikasını ihlal eder.)
+ * Banner gösterilmeli mi? Premium kullanıcılarda ve UMP rızası alınmadan
+ * HİÇBİR ŞEY gösterilmez (rıza olmadan reklam isteği Google politikasını
+ * ihlal eder).
  *
  * Rıza akışı asenkron olduğu için sonucu abonelikle dinleriz; rıza gelince
  * banner kendiliğinden görünür.
  */
-export default function AdBanner() {
+export function useBannerVisible(): boolean {
   const { isPremium } = useApp();
   const consentReady = useSyncExternalStore(
     subscribeToConsent,
     canRequestAds,
     () => false
   );
+  return showsAds({ isPremium }) && consentReady;
+}
 
-  if (!showsAds({ isPremium })) return null;
-  if (!consentReady) return null;
+/**
+ * Ekranın en altına sabitlenen banner şeridi (kök layout'ta, Stack'in altında).
+ * Alt güvenli alanı (home indicator / gesture bar) şerit kendisi doldurur.
+ */
+export default function AdBanner({
+  bottomInset = 0,
+  backgroundColor,
+}: {
+  bottomInset?: number;
+  backgroundColor?: string;
+}) {
+  if (!useBannerVisible()) return null;
 
   return (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, { paddingBottom: bottomInset, backgroundColor }]}>
       <BannerAd
         unitId={BANNER_UNIT_ID}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
@@ -41,5 +54,5 @@ export default function AdBanner() {
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: "center", justifyContent: "center", paddingVertical: 4 },
+  wrap: { alignItems: "center", justifyContent: "center" },
 });

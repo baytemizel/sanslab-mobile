@@ -8,7 +8,11 @@ import {
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import {
+  SafeAreaInsetsContext,
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import { View } from "react-native";
 import {
   useFonts,
@@ -25,6 +29,7 @@ import { PlayfairDisplay_800ExtraBold_Italic } from "@expo-google-fonts/playfair
 
 import { AppProvider, useApp } from "../src/state/AppContext";
 import Backdrop from "../src/components/Backdrop";
+import AdBanner, { useBannerVisible } from "../src/components/AdBanner";
 import { initI18n } from "../src/i18n";
 import { initFirebase } from "../src/services/firebase";
 import { initPurchases } from "../src/services/revenuecat";
@@ -49,6 +54,7 @@ function RootNavigator({ onReady }: { onReady: () => void }) {
   const segments = useSegments();
   const router = useRouter();
   const navReady = Boolean(useRootNavigationState()?.key);
+  const insets = useSafeAreaInsets();
 
   /**
    * İlk açılış akışı: onboarding → giriş ekranı (opsiyonel, misafir geçilebilir).
@@ -57,6 +63,16 @@ function RootNavigator({ onReady }: { onReady: () => void }) {
    */
   const inIntro = segments[0] === "onboarding" || segments[0] === "(auth)";
   const routeOk = onboarded ? segments[0] !== "onboarding" : inIntro;
+
+  /**
+   * Premium olmayan oturumlarda ekranın altında sabit banner şeridi. Tanıtım
+   * akışında ve paywall'da gösterilmez (Android'de modal'lar Stack içinde
+   * çizildiği için şerit altlarında görünürdü).
+   */
+  const bannerVisible =
+    useBannerVisible() && !inIntro && segments[0] !== "paywall";
+  // Şerit alt güvenli alanı kendisi doldurur; ekranlar bunu bir daha eklemesin.
+  const screenInsets = bannerVisible ? { ...insets, bottom: 0 } : insets;
 
   useEffect(() => {
     // Navigator hazır olmadan yönlendirme fırlatır; hazır olunca tekrar çalışır.
@@ -80,50 +96,55 @@ function RootNavigator({ onReady }: { onReady: () => void }) {
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <Backdrop />
       <StatusBar style={theme.dark ? "light" : "dark"} />
-      <Stack
-        screenOptions={{
-          headerTransparent: true,
-          headerTintColor: theme.gold,
-          headerShadowVisible: false,
-          headerTitleStyle: { fontFamily: "Sora_700Bold", color: theme.text },
-          headerBackButtonDisplayMode: "minimal",
-          contentStyle: { backgroundColor: "transparent" },
-          // Ekranlar şeffaf (ortak Backdrop görünsün diye). Varsayılan geçişte
-          // eski ekran 450ms boyunca yerinde kalıp yenisiyle üst üste biniyordu;
-          // kısa çapraz geçişte ikisi birlikte solar.
-          animation: "fade",
-          animationDuration: 200,
-        }}
-      >
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen
-          name="onboarding"
-          options={{ headerShown: false, gestureEnabled: false, animation: "fade" }}
-        />
-        {/* oyun ve ayarlar ekranları kendi kayan header'ını çizer (ScreenHeader) */}
-        <Stack.Screen name="game/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="stats/[id]" options={{ title: "" }} />
-        <Stack.Screen name="history" options={{ title: "" }} />
-        <Stack.Screen name="settings" options={{ headerShown: false }} />
-        <Stack.Screen name="account" options={{ title: "" }} />
-        <Stack.Screen
-          name="paywall"
-          options={{
-            presentation: "modal",
-            title: "",
-            headerShown: false,
-            animation: "slide_from_bottom",
+      <SafeAreaInsetsContext.Provider value={screenInsets}>
+        <Stack
+          screenOptions={{
+            headerTransparent: true,
+            headerTintColor: theme.gold,
+            headerShadowVisible: false,
+            headerTitleStyle: { fontFamily: "Sora_700Bold", color: theme.text },
+            headerBackButtonDisplayMode: "minimal",
+            contentStyle: { backgroundColor: "transparent" },
+            // Ekranlar şeffaf (ortak Backdrop görünsün diye). Varsayılan geçişte
+            // eski ekran 450ms boyunca yerinde kalıp yenisiyle üst üste biniyordu;
+            // kısa çapraz geçişte ikisi birlikte solar.
+            animation: "fade",
+            animationDuration: 200,
           }}
-        />
-        <Stack.Screen
-          name="(auth)"
-          options={{
-            presentation: "modal",
-            headerShown: false,
-            animation: "slide_from_bottom",
-          }}
-        />
-      </Stack>
+        >
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="onboarding"
+            options={{ headerShown: false, gestureEnabled: false, animation: "fade" }}
+          />
+          {/* oyun ve ayarlar ekranları kendi kayan header'ını çizer (ScreenHeader) */}
+          <Stack.Screen name="game/[id]" options={{ headerShown: false }} />
+          <Stack.Screen name="stats/[id]" options={{ title: "" }} />
+          <Stack.Screen name="history" options={{ title: "" }} />
+          <Stack.Screen name="settings" options={{ headerShown: false }} />
+          <Stack.Screen name="account" options={{ title: "" }} />
+          <Stack.Screen
+            name="paywall"
+            options={{
+              presentation: "modal",
+              title: "",
+              headerShown: false,
+              animation: "slide_from_bottom",
+            }}
+          />
+          <Stack.Screen
+            name="(auth)"
+            options={{
+              presentation: "modal",
+              headerShown: false,
+              animation: "slide_from_bottom",
+            }}
+          />
+        </Stack>
+      </SafeAreaInsetsContext.Provider>
+      {bannerVisible && (
+        <AdBanner bottomInset={insets.bottom} backgroundColor={theme.bg} />
+      )}
     </View>
   );
 }
