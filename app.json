@@ -8,9 +8,11 @@
     "scheme": "sanslab",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "com.oditteknoloji.sanslab",
       "usesAppleSignIn": true,
       "infoPlist": {
@@ -19,7 +21,8 @@
       },
       "config": {
         "usesNonExemptEncryption": false
-      }
+      },
+      "appleTeamId": "88S58EEEDX"
     },
     "android": {
       "package": "com.oditteknoloji.sanslab",
@@ -29,7 +32,9 @@
         "monochromeImage": "./assets/adaptive-icon-monochrome.png",
         "backgroundColor": "#08071A"
       },
-      "permissions": ["com.google.android.gms.permission.AD_ID"],
+      "permissions": [
+        "com.google.android.gms.permission.AD_ID"
+      ],
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -86,13 +91,17 @@
               "RNFBFirestore"
             ]
           },
-          "android": { "minSdkVersion": 24 }
+          "android": {
+            "minSdkVersion": 24
+          }
         }
       ]
     ],
     "extra": {
       "router": {},
-      "eas": { "projectId": "93ce342c-547b-4e32-bae1-e0783dcc9e96" },
+      "eas": {
+        "projectId": "93ce342c-547b-4e32-bae1-e0783dcc9e96"
+      },
       "revenuecat": {
         "ios": "appl_KVANCecewPtOiyTULHDGGyKEIdP",
         "android": "goog_dKPyVlLtTULJmQxKumJLOOKNhGi"
