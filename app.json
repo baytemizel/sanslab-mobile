@@ -73,7 +73,7 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-6243163976423366~5592052614",
+          "androidAppId": "ca-app-pub-6243163976423366~6094578473",
           "iosAppId": "ca-app-pub-6243163976423366~1652807600",
           "userTrackingUsageDescription": "Bu tanımlayıcı, sana daha alakalı reklamlar göstermek için kullanılır."
         }
@@ -107,9 +107,9 @@
         "android": "goog_dKPyVlLtTULJmQxKumJLOOKNhGi"
       },
       "admob": {
-        "bannerAndroid": "ca-app-pub-6243163976423366/7108140229",
+        "bannerAndroid": "ca-app-pub-6243163976423366/1133944533",
         "bannerIos": "ca-app-pub-6243163976423366/9734303563",
-        "interstitialAndroid": "ca-app-pub-XXXX/XXXX",
+        "interstitialAndroid": "ca-app-pub-6243163976423366/2850350880",
         "interstitialIos": "ca-app-pub-XXXX/XXXX"
       },
       "auth": {
