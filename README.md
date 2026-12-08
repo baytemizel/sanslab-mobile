@@ -291,6 +291,6 @@ kuponlar yalnızca cihazda saklanır, sunucuya gönderilmez.
 
 <div align="center">
 
-**support@oditteknoloji.com** · com.oditteknoloji.sanslab
+**support@odit-teknoloji.com** · com.oditteknoloji.sanslab
 
 </div>

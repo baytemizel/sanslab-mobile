@@ -56,7 +56,7 @@ export const firebaseEnabled: boolean = extra.firebaseEnabled === true;
 export const links = {
   privacy: (extra.links?.privacy as string) ?? "https://sanslab.oditteknoloji.com/privacy",
   terms: (extra.links?.terms as string) ?? "https://sanslab.oditteknoloji.com/terms",
-  support: (extra.links?.support as string) ?? "mailto:support@oditteknoloji.com",
+  support: (extra.links?.support as string) ?? "mailto:support@odit-teknoloji.com",
 };
 
 export const appVersion = Constants.expoConfig?.version ?? "1.0.0";
